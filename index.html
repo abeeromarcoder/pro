@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عبير عمر | مصممة تجربة وواجهة المستخدم UI/UX</title>
+  <meta name="description" content="عبير عمر — مصممة واجهات وتجربة مستخدم UI/UX تجمع بين الجمال البصري ووضوح الاستخدام." />
+  <meta name="theme-color" content="#030712" />
+
+  <!-- Google Font: Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="dark-theme">
+
+  <!-- ========================================================= -->
+  <!-- 1. RTL GLASSMORPHIC TOP NAVIGATION BAR                    -->
+  <!-- ========================================================= -->
+  <header class="hud-header" id="hudHeader" dir="rtl">
+    <div class="hud-header-inner">
+      <!-- Right Side (RTL Start): Custom Brand Logo -->
+      <a href="#hero" class="hud-logo-link" id="logoLink" aria-label="عبير عمر - الرئيسية">
+        <img src="./assets/logo.png" alt="Abeer Omar — UI/UX Designer" class="hud-logo-img" />
+      </a>
+
+      <!-- Center: RTL Navigation Links with Sliding Cyan Glow Bar -->
+      <nav class="hud-nav" id="hudNav" aria-label="التنقل الرئيسي">
+        <a href="#hero" class="nav-link active" data-section="hero">الرئيسية</a>
+        <a href="#about" class="nav-link" data-section="about">About Me</a>
+        <a href="#work" class="nav-link" data-section="work">أعمالي</a>
+        <a href="#contact" class="nav-link" data-section="contact">التواصل</a>
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+      </nav>
+
+      <!-- Left Side (RTL End): Glowing CV Download CTA + Mobile Menu Toggle -->
+      <div class="hud-actions">
+        <a
+          href="https://drive.google.com/file/d/1wXuanfEEP-qdUc_tpKD_9TCYbxCQXMrS/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cv-cta-btn"
+          id="cvDownloadBtn"
+          aria-label="تحميل السيرة الذاتية CV"
+        >
+          <span class="cv-btn-aura" aria-hidden="true"></span>
+          <span class="cv-btn-content">
+            <svg class="cv-icon-download" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <svg class="cv-icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span class="cv-btn-label" id="cvBtnLabel">CV</span>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="فتح قائمة التنقل"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile RTL Drawer Menu -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" dir="rtl" aria-label="قائمة الهاتف" aria-hidden="true">
+    <div class="drawer-header">
+      <img src="./assets/logo.png" alt="Abeer Omar" class="drawer-logo" />
+      <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="إغلاق القائمة">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="روابط التنقل">
+      <a href="#hero" class="drawer-link active" data-section="hero">الرئيسية</a>
+      <a href="#about" class="drawer-link" data-section="about">About Me</a>
+      <a href="#work" class="drawer-link" data-section="work">أعمالي</a>
+      <a href="#contact" class="drawer-link" data-section="contact">التواصل</a>
+    </nav>
+
+    <div class="drawer-footer">
+      <a href="https://drive.google.com/file/d/1wXuanfEEP-qdUc_tpKD_9TCYbxCQXMrS/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drawer-cv-link" id="drawerCvBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span>تحميل السيرة الذاتية (CV)</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ========================================================= -->
+  <!-- MAIN CONTENT                                              -->
+  <!-- ========================================================= -->
+  <main id="mainContent">
+
+    <!-- ======================================================= -->
+    <!-- 2. HERO SECTION: 115vh SCROLL-DRIVEN 3-LAYER PORTAL     -->
+    <!-- ======================================================= -->
+    <section id="hero" class="hero-scroll-track" aria-label="قسم الترحيب والبوابة الرقمية">
+      <div class="hero-sticky-stage" id="heroStage">
+
+        <!-- Layer 0: Deep Cosmic Space Background -->
+        <div class="scene-layer layer-bg" id="layerBg">
+          <img
+            src="./assets/space-bg.jpg"
+            alt="خلفية فضائية كونية داكنة"
+            class="bg-img"
+            id="bgImg"
+            loading="eager"
+            decoding="sync"
+          />
+          <canvas id="cosmicCanvas" class="cosmic-canvas" aria-hidden="true"></canvas>
+          <div class="bg-vignette" aria-hidden="true"></div>
+        </div>
+
+        <!-- Layer 1: Digital Portal & Side Screens (Blended seamlessly with reflective floor) -->
+        <div class="scene-layer layer-portal" id="layerPortal">
+          <div class="portal-scaler" id="portalScaler">
+            <div class="portal-ambient-aura" aria-hidden="true"></div>
+            <img
+              src="./assets/portal.jpg"
+              alt="بوابة رقمية مضيئة باللون السماوي مع شاشات عرض جانبية"
+              class="portal-img"
+              id="portalImg"
+              loading="eager"
+              decoding="sync"
+            />
+          </div>
+          <!-- Reflective floor dark scrim for seamless horizon & crisp text readability -->
+          <div class="floor-reflection-scrim" id="floorScrim" aria-hidden="true"></div>
+        </div>
+
+        <!-- Layer 2: Foreground Subject (Woman Walking Towards the Portal Light) -->
+        <div class="scene-layer layer-woman" id="layerWoman">
+          <div class="woman-scaler" id="womanScaler">
+            <div class="woman-portal-backlight" aria-hidden="true"></div>
+            <img
+              src="./assets/woman.png"
+              alt="مصممة تتجه سيراً نحو البوابة المضيئة"
+              class="woman-img"
+              id="womanImg"
+              loading="eager"
+              decoding="sync"
+            />
+            <div class="woman-floor-shadow" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Soft Cyan/White Portal Light Transition Overlay (No Harsh Flash) -->
+        <div class="portal-light-curtain" id="portalLightCurtain" aria-hidden="true"></div>
+
+        <!-- Hero Typography & Scroll Indicator (Lower-Middle Foreground Below Portal & Figure) -->
+        <div class="hero-foreground" id="heroForeground">
+          <div class="hero-copy">
+            <h1 class="hero-headline">حيث يلتقي الإبداع بسهولة التجربة</h1>
+            <p class="hero-subtitle">تصميم واجهات ذكية تجمع بين الجمال البصري ووضوح الاستخدام</p>
+          </div>
+
+          <button type="button" class="scroll-indicator" id="scrollIndicator" aria-label="مرّر للدخول إلى عالمي">
+            <span class="scroll-mouse" aria-hidden="true">
+              <span class="scroll-wheel"></span>
+            </span>
+            <svg class="scroll-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+            <span class="scroll-indicator-text">مرّر للدخول إلى عالمي</span>
+          </button>
+        </div>
+
+        <!-- Subtle Unobtrusive Skip Button -->
+        <a href="#about" class="skip-portal-btn" id="skipPortalBtn" aria-label="تخطي الانتقال والذهاب إلى قسم About Me">
+          <span>تخطي</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- 3. SECTION 2: LIGHT-THEMED "ABOUT ME" (3-LAYER PARALLAX) -->
+    <!-- ======================================================= -->
+    <section id="about" class="about-section" dir="rtl" aria-label="من أنا - About Me">
+
+      <!-- Layer 0: Clean Ice-Blue Base Background (#F4F8FB) -->
+      <div class="about-bg-layer" id="aboutBgLayer" aria-hidden="true">
+        <img
+          src="./assets/about-bg.jpg"
+          alt=""
+          class="about-bg-img"
+          id="aboutBgImg"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+
+      <!-- Smooth Top Transition Bridge from Hero Portal Light -->
+      <div class="about-portal-seam" aria-hidden="true"></div>
+
+      <div class="about-container">
+        <div class="about-layout-grid">
+
+          <!-- RIGHT COLUMN (~55% Desktop): Animated Arabic Typography & Micro-Interactions -->
+          <div class="about-text-col">
+            <div class="about-eyebrow about-stagger" style="--stagger-delay: 0ms;">
+              <span>من أنا • About Me</span>
+            </div>
+
+            <h2 class="about-headline about-stagger" style="--stagger-delay: 110ms;">
+              أصمّم تجارب رقمية تفتح آفاقاً جديدة
+            </h2>
+
+            <p class="about-paragraph about-stagger" style="--stagger-delay: 220ms;">
+              مصممة واجهات وتجربة مستخدم UI/UX أجمع بين الجمال البصري ووضوح الاستخدام، وأوظّف أدوات الذكاء الاصطناعي والأتمتة لبناء منتجات رقمية سلسة ومبتكرة.
+            </p>
+
+            <ul class="about-pills-list about-stagger" style="--stagger-delay: 330ms;" aria-label="المجالات الأساسية">
+              <li class="capability-pill">
+                <span class="capability-dot" aria-hidden="true"></span>
+                <span>تصميم واجهات وتجربة المستخدم (UI/UX)</span>
+              </li>
+              <li class="capability-pill">
+                <span class="capability-dot" aria-hidden="true"></span>
+                <span>أنظمة التصميم التفاعلية</span>
+              </li>
+              <li class="capability-pill">
+                <span class="capability-dot" aria-hidden="true"></span>
+                <span>الذكاء الاصطناعي والأتمتة</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- LEFT COLUMN (~45% Desktop): Layer 1 (Keyboard & Door) + Layer 2 (Woman Stepping Out) -->
+          <div class="about-visual-col" id="aboutVisualCol">
+            <div class="about-scene-stage" id="aboutSceneStage">
+              <div class="about-kb-coord-space" id="aboutKbSpace">
+
+                <!-- Layer 1: Cropped Mechanical Keyboard with Glowing Cyan Doorway -->
+                <div class="about-layer-keyboard" id="aboutLayerKeyboard">
+                  <div class="doorway-ambient-glow" aria-hidden="true"></div>
+                  <img
+                    src="./assets/keyboard-door.png"
+                    alt="لوحة مفاتيح ميكانيكية تضم أدوات التصميم والذكاء الاصطناعي وباباً رقمياً مضيئاً أسفل مفتاح Enter"
+                    class="about-keyboard-img"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+
+                <!-- Layer 2: Woman Stepping Out of the Glowing Doorway Threshold -->
+                <div class="about-layer-woman" id="aboutLayerWoman">
+                  <div class="woman-exit-shadow" aria-hidden="true"></div>
+                  <div class="woman-exit-rim" aria-hidden="true"></div>
+                  <img
+                    src="./assets/woman-exit.png"
+                    alt="المصممة تخطو خارجةً من البوابة المضيئة إلى مساحة العمل"
+                    class="about-woman-img"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- 4. SECTION 3: أعمالي (PORTFOLIO / WORK)                 -->
+    <!-- ======================================================= -->
+    <section id="work" class="work-section" aria-label="أعمالي">
+      <div class="work-container">
+        <div class="section-header-center reveal-item">
+          <div class="section-pill">
+            <span class="pill-dot"></span>
+            <span>أعمالي // دراسات حالة مختارة</span>
+          </div>
+          <h2 class="section-main-title">منتجات رقمية صنعت فارقاً حقيقياً في تجربة المستخدم</h2>
+          <p class="section-lead-p">نماذج من مشاريع قمت بتصميمها تركز على حل مشكلات حقيقية ورفع كفاءة الاستخدام.</p>
+        </div>
+
+        <div class="work-filter-tabs" id="workFilters" role="tablist">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">جميع المشاريع</button>
+          <button type="button" class="filter-btn" data-filter="mobile" role="tab" aria-selected="false">تطبيقات الجوال</button>
+          <button type="button" class="filter-btn" data-filter="saas" role="tab" aria-selected="false">منصات الويب SaaS</button>
+          <button type="button" class="filter-btn" data-filter="ds" role="tab" aria-selected="false">مواقع إلكترونية</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-glass-card reveal-item" data-category="mobile">
+            <div class="project-preview">
+              <img src="./assets/projects/1.png" alt="تصميم مشروع رتّبها، مساعد المهام الصوتي الذكي" class="project-preview-img" loading="lazy" />
+              <span class="project-tag-pill">تطبيق جوال // مساعد مهام ذكي</span>
+            </div>
+            <div class="project-details">
+              <div class="project-meta-row">
+                <span class="meta-tag">Rattibha</span>
+                <span class="meta-dot">•</span>
+                <span class="meta-tag">Voice Task Manager</span>
+              </div>
+              <h3 class="project-name">رتّبها — مساعد المهام الصوتي الذكي (Rattibha — AI-Powered Voice Task Manager)</h3>
+              <div class="project-card-footer">
+                <a href="https://www.behance.net/gallery/256322151/Rattibha-AI-Powered-Voice-Task-Manager" target="_blank" rel="noopener noreferrer" class="project-action-link">
+                  <span>مشاهدة المشروع على Behance</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-glass-card reveal-item" data-category="saas">
+            <div class="project-preview">
+              <img src="./assets/projects/2.png" alt="تصميم مشروع وورك فلو بلس، منصة أتمتة الأعمال الذكية" class="project-preview-img project-preview-img--contain" loading="lazy" />
+              <span class="project-tag-pill">منصة ويب // أتمتة الأعمال</span>
+            </div>
+            <div class="project-details">
+              <div class="project-meta-row">
+                <span class="meta-tag">WorkflowPulse</span>
+                <span class="meta-dot">•</span>
+                <span class="meta-tag">Smart Automation Platform</span>
+              </div>
+              <h3 class="project-name">وورك فلو بلس — منصة أتمتة الأعمال الذكية (WorkflowPulse — Smart Automation Control Platform)</h3>
+              <div class="project-card-footer">
+                <a href="https://www.behance.net/gallery/255052255/WorkflowPulse-" target="_blank" rel="noopener noreferrer" class="project-action-link">
+                  <span>مشاهدة المشروع على Behance</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-glass-card reveal-item" data-category="mobile">
+            <div class="project-preview">
+              <img src="./assets/projects/3.png" alt="تصميم مشروع نبني، المنظومة العقارية المتكاملة" class="project-preview-img" loading="lazy" />
+              <span class="project-tag-pill">تطبيق جوال // عقارات</span>
+            </div>
+            <div class="project-details">
+              <div class="project-meta-row">
+                <span class="meta-tag">Nabni</span>
+                <span class="meta-dot">•</span>
+                <span class="meta-tag">Real Estate Ecosystem</span>
+              </div>
+              <h3 class="project-name">نبني — المنظومة العقارية المتكاملة (Nabni — Integrated Real Estate Ecosystem)</h3>
+              <div class="project-card-footer">
+                <a href="https://www.behance.net/gallery/226083871/-()-Nabni-Real-Estate-App" target="_blank" rel="noopener noreferrer" class="project-action-link">
+                  <span>مشاهدة المشروع على Behance</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-glass-card reveal-item" data-category="mobile">
+            <div class="project-preview">
+              <img src="./assets/projects/4.png" alt="تصميم مشروع تواصل، تطبيق التواصل والخدمات الرقمية" class="project-preview-img" loading="lazy" />
+              <span class="project-tag-pill">تطبيق جوال // خدمات رقمية</span>
+            </div>
+            <div class="project-details">
+              <div class="project-meta-row">
+                <span class="meta-tag">Tawasol</span>
+                <span class="meta-dot">•</span>
+                <span class="meta-tag">Digital Communication &amp; Services</span>
+              </div>
+              <h3 class="project-name">تواصل — تطبيق التواصل والخدمات الرقمية (Tawasol — Digital Communication &amp; Services App)</h3>
+              <div class="project-card-footer">
+                <a href="https://www.behance.net/gallery/202720443/Tawasol-App-" target="_blank" rel="noopener noreferrer" class="project-action-link">
+                  <span>مشاهدة المشروع على Behance</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-glass-card reveal-item" data-category="mobile">
+            <div class="project-preview">
+              <img src="./assets/projects/5.png" alt="تصميم مشروع رؤية العقارية، منصة البحث والاستثمار العقاري" class="project-preview-img" loading="lazy" />
+              <span class="project-tag-pill">تطبيق جوال // عقارات واستثمار</span>
+            </div>
+            <div class="project-details">
+              <div class="project-meta-row">
+                <span class="meta-tag">Vision Real Estate</span>
+                <span class="meta-dot">•</span>
+                <span class="meta-tag">Property &amp; Investment</span>
+              </div>
+              <h3 class="project-name">رؤية العقارية — منصة البحث والاستثمار العقاري (Vision Real Estate — Property &amp; Investment App)</h3>
+              <div class="project-card-footer">
+                <a href="https://www.behance.net/gallery/211841707/-Vision-Real-Estate-Application" target="_blank" rel="noopener noreferrer" class="project-action-link">
+                  <span>مشاهدة المشروع على Behance</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-glass-card reveal-item" data-category="ds">
+            <div class="project-preview">
+              <img src="./assets/projects/6.png" alt="تصميم الموقع الشخصي" class="project-preview-img" loading="lazy" />
+              <span class="project-tag-pill">موقع إلكتروني // شخصي</span>
+            </div>
+            <div class="project-details">
+              <div class="project-meta-row">
+                <span class="meta-tag">Personal Website</span>
+                <span class="meta-dot">•</span>
+                <span class="meta-tag">Web Design</span>
+              </div>
+              <h3 class="project-name">موقع شخصي (Personal Website)</h3>
+              <div class="project-card-footer">
+                <a href="https://www.behance.net/gallery/203713429/-Personal-website" target="_blank" rel="noopener noreferrer" class="project-action-link">
+                  <span>مشاهدة المشروع على Behance</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-glass-card reveal-item" data-category="saas">
+            <div class="project-preview">
+              <img src="./assets/projects/7.png" alt="تصميم لوحة تحكم إدارة المطاعم الذكية" class="project-preview-img" loading="lazy" />
+              <span class="project-tag-pill">منصة ويب // إدارة المطاعم</span>
+            </div>
+            <div class="project-details">
+              <div class="project-meta-row">
+                <span class="meta-tag">Restaurant Management</span>
+                <span class="meta-dot">•</span>
+                <span class="meta-tag">Control Panel</span>
+              </div>
+              <h3 class="project-name">لوحة تحكم إدارة المطاعم الذكية (Restaurant Management Control Panel)</h3>
+              <div class="project-card-footer">
+                <a href="https://www.behance.net/gallery/215213131/Restaurant-Control-Panel-" target="_blank" rel="noopener noreferrer" class="project-action-link">
+                  <span>مشاهدة المشروع على Behance</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-glass-card reveal-item" data-category="mobile">
+            <div class="project-preview">
+              <img src="./assets/projects/8.png" alt="تصميم منصة شركة أبناء حضرموت للاستثمار الزراعي" class="project-preview-img" loading="lazy" />
+              <span class="project-tag-pill">تطبيق // استثمار زراعي</span>
+            </div>
+            <div class="project-details">
+              <div class="project-meta-row">
+                <span class="meta-tag">Hadramout Sons</span>
+                <span class="meta-dot">•</span>
+                <span class="meta-tag">Agricultural Investment</span>
+              </div>
+              <h3 class="project-name">منصة شركة أبناء حضرموت للاستثمار الزراعي (Hadramout Sons Agricultural Investment App)</h3>
+              <div class="project-card-footer">
+                <a href="https://www.behance.net/gallery/256658833/_" target="_blank" rel="noopener noreferrer" class="project-action-link">
+                  <span>مشاهدة المشروع على Behance</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-glass-card reveal-item" data-category="ds">
+            <div class="project-preview">
+              <img src="./assets/projects/9.png" alt="تصميم المثلث الذهبي للمقاولات العامة" class="project-preview-img" loading="lazy" />
+              <span class="project-tag-pill">موقع إلكتروني // مقاولات عامة</span>
+            </div>
+            <div class="project-details">
+              <div class="project-meta-row">
+                <span class="meta-tag">Golden Triangle</span>
+                <span class="meta-dot">•</span>
+                <span class="meta-tag">General Contracting</span>
+              </div>
+              <h3 class="project-name">المثلث الذهبي للمقاولات العامة (Golden Triangle General Contracting Est.)</h3>
+              <div class="project-card-footer">
+                <a href="https://www.behance.net/gallery/202698847/Golden-Triangle-General-Contracting-Est" target="_blank" rel="noopener noreferrer" class="project-action-link">
+                  <span>مشاهدة المشروع على Behance</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-glass-card reveal-item" data-category="mobile">
+            <div class="project-preview">
+              <img src="./assets/projects/10.png" alt="تصميم تطبيق شحن رصيد وباقات الإنترنت" class="project-preview-img" loading="lazy" />
+              <span class="project-tag-pill">تطبيق جوال // شحن وباقات إنترنت</span>
+            </div>
+            <div class="project-details">
+              <div class="project-meta-row">
+                <span class="meta-tag">Wi-Fi &amp; Internet</span>
+                <span class="meta-dot">•</span>
+                <span class="meta-tag">Packages Recharge</span>
+              </div>
+              <h3 class="project-name">تطبيق شحن رصيد وباقات الإنترنت (Wi-Fi &amp; Internet Packages Recharge App)</h3>
+              <div class="project-card-footer">
+                <a href="https://www.behance.net/gallery/256656217/_" target="_blank" rel="noopener noreferrer" class="project-action-link">
+                  <span>مشاهدة المشروع على Behance</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- 5. SECTION 4: التواصل (CONTACT ME)                      -->
+    <!-- ======================================================= -->
+    <section id="contact" class="contact-section" aria-label="التواصل">
+      <div class="contact-container">
+        <div class="contact-glass-box reveal-item">
+          <div class="contact-glow-radial" aria-hidden="true"></div>
+
+          <div class="contact-header-wrap">
+            <span class="contact-badge-pill">لنبدأ التعاون</span>
+            <h2 class="contact-headline">هل لديك فكرة أو منتج ترغب في تحويله إلى تجربة رقمية ناجحة؟</h2>
+            <p class="contact-subtext">أنا متاحة حالياً للعمل على مشاريع جديدة أو للانضمام لفرق عمل تصنع المستقبل.</p>
+          </div>
+
+          <div class="contact-grid-body">
+            <div class="contact-info-col">
+              <h3 class="contact-col-title">قنوات التواصل المباشر</h3>
+
+              <a href="https://wa.me/967734214258" target="_blank" rel="noopener noreferrer" class="contact-direct-card">
+                <div class="direct-icon-box">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.7 7.5L3.5 20l1-4.1a8.6 8.6 0 1 1 16-4.3Z" /><path d="M8.8 8.3c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4-.1.6.4.7 1 1.3 1.7 1.7.2.1.4.1.6-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.4-.5.4-1.1.6-1.8.4-1.1-.3-2.4-.9-3.6-2-1.2-1.1-1.9-2.4-2.2-3.4-.2-.7-.1-1.4.2-1.9Z" /></svg>
+                </div>
+                <div class="direct-text">
+                  <span class="direct-label">واتساب — تواصل مباشر</span>
+                  <span class="direct-val">+967734214258</span>
+                </div>
+              </a>
+
+              <a href="mailto:alfarsalmosty2023@gmail.com" class="contact-direct-card">
+                <div class="direct-icon-box">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+                </div>
+                <div class="direct-text">
+                  <span class="direct-label">البريد الإلكتروني</span>
+                  <span class="direct-val">alfarsalmosty2023@gmail.com</span>
+                </div>
+              </a>
+
+              <a href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer" class="contact-direct-card">
+                <div class="direct-icon-box">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.64c-.9 0-1.63.73-1.63 1.63s.73 1.63 1.63 1.63 1.63-.73 1.63-1.63-.73-1.63-1.63-1.63Z" /></svg>
+                </div>
+                <div class="direct-text">
+                  <span class="direct-label">لينكد إن</span>
+                  <span class="direct-val">linkedin.com/feed</span>
+                </div>
+              </a>
+
+              <a href="https://www.behance.net/c56bb2a1" target="_blank" rel="noopener noreferrer" class="contact-direct-card">
+                <div class="direct-icon-box">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.171 3-3.455 0-5.555-2.527-5.555-5.918 0-3.327 2.05-6.082 5.513-6.082 4.417 0 5.487 3.328 5.171 6.082h-7.859c0 1.942 1.312 3.125 3.031 3.125 1.574 0 2.457-.866 2.825-1.748l2.045 1.541zm-2.871-4.717c-.045-1.503-.984-2.56-2.457-2.56-1.541 0-2.471 1.109-2.529 2.56h4.986zm-13.855 7.717h-7v-16h7.525c3.553 0 5.475 1.642 5.475 4.542 0 1.696-.867 3.056-2.222 3.734 1.838.705 2.697 2.361 2.697 4.316 0 3.336-2.395 5.408-6.475 5.408zm-4.225-9.351h3.338c1.696 0 2.537-.775 2.537-2.091 0-1.339-.841-2.091-2.537-2.091h-3.338v4.182zm0 6.649h3.693c1.921 0 2.873-.896 2.873-2.396 0-1.524-.952-2.433-2.873-2.433h-3.693v4.829z" /></svg>
+                </div>
+                <div class="direct-text">
+                  <span class="direct-label">بيهانس</span>
+                  <span class="direct-val">behance.net/c56bb2a1</span>
+                </div>
+              </a>
+
+              <div class="location-badge">
+                <span class="loc-dot"></span>
+                <span>متاحة للعمل عن بُعد وتصميم المنتجات الرقمية عالمياً</span>
+              </div>
+            </div>
+
+            <div class="contact-form-col">
+              <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                  <label for="formName" class="form-label">الاسم الكامل *</label>
+                  <input type="text" id="formName" class="form-input" placeholder="مثال: سارة العتيبي" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="formEmail" class="form-label">البريد الإلكتروني *</label>
+                  <input type="email" id="formEmail" class="form-input" placeholder="name@company.com" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="formService" class="form-label">نوع الخدمة المطلوبة</label>
+                  <select id="formService" class="form-select">
+                    <option value="ui-ux">تصميم واجهة وتجربة مستخدم كاملة (UI/UX)</option>
+                    <option value="research">أبحاث مستخدمين واختبارات قابلية استخدام</option>
+                    <option value="design-system">بناء أو تطوير نظام تصميم (Figma Design System)</option>
+                    <option value="redesign">إعادة تصميم منتج حالي وتحسين معدل التحويل</option>
+                    <option value="other">استشارة أو مشروع آخر</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="formMessage" class="form-label">تفاصيل المشروع *</label>
+                  <textarea id="formMessage" class="form-textarea" rows="4" placeholder="أخبرني عن فكرتك، نطاق المشروع، والجدول الزمني المقترح..." required></textarea>
+                </div>
+
+                <button type="submit" class="form-submit-btn" id="submitBtn">
+                  <span>إرسال الرسالة</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m22 2-7 20-4-9-9-4Z" /><path d="M22 2 11 13" /></svg>
+                </button>
+
+                <div class="form-status-msg" id="formStatus" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="hud-footer">
+      <div class="footer-wrap">
+        <div class="footer-right-col">
+          <a href="#hero" class="footer-logo-link" id="footerLogoLink">
+            <img src="./assets/logo.png" alt="عبير عمر" class="footer-logo-img" />
+          </a>
+          <p class="footer-copy-text">جميع الحقوق محفوظة © 2026 عبير عمر — مصممة تجربة وواجهة مستخدم UI/UX.</p>
+        </div>
+
+        <button type="button" class="back-top-btn" id="backTopBtn" aria-label="العودة إلى أعلى الصفحة">
+          <span>العودة للبداية</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m18 15-6-6-6 6" /></svg>
+        </button>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
