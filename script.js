@@ -6,6 +6,7 @@
   'use strict';
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobileMotionQuery = window.matchMedia('(max-width: 768px)');
 
   // --- DOM REFERENCES ---
   const hudHeader = document.getElementById('hudHeader');
@@ -229,16 +230,16 @@
     womanMouseY: 0
   };
 
-  function updateHeaderTheme() {
+  function updateHeaderTheme(rect = null) {
     if (!hudHeader || !aboutSection) return;
     const headerH = hudHeader.offsetHeight || 70;
-    const rect = aboutSection.getBoundingClientRect();
+    const aboutRect = rect || aboutSection.getBoundingClientRect();
     // Switch header to light frosted glass when the top bar sits over the light About Me section
-    const isOverAbout = rect.top <= headerH * 0.65 && rect.bottom > headerH * 0.85;
+    const isOverAbout = aboutRect.top <= headerH * 0.65 && aboutRect.bottom > headerH * 0.85;
     hudHeader.classList.toggle('light-theme', isOverAbout);
   }
 
-  function updateScrollTarget() {
+  function updateScrollTarget(updateTheme = true) {
     if (!heroTrack) return;
     const travel = Math.max(1, heroTrack.offsetHeight - window.innerHeight);
     scrollState.targetP = clamp(window.scrollY / travel, 0, 1);
@@ -246,11 +247,97 @@
     if (hudHeader) {
       hudHeader.classList.toggle('scrolled', window.scrollY > 24);
     }
-    updateHeaderTheme();
+    if (updateTheme) updateHeaderTheme();
+  }
+
+  let mobileHeroFrame = null;
+  let desktopParallaxRunning = false;
+
+  function renderMobileHeroFrame() {
+    const p = scrollState.targetP;
+    scrollState.currentP = p;
+
+    if (portalScaler) {
+      const zoomCurve = Math.pow(p, 1.35);
+      const portalScale = 1 + zoomCurve * 2.1;
+      const portalY = p * 18;
+      const portalOpacity = p > 0.78 ? clamp(1 - ((p - 0.78) / 0.22) * 0.55, 0.45, 1) : 1;
+      portalScaler.style.transform = `translate3d(0, ${portalY}px, 0) scale(${portalScale})`;
+      portalScaler.style.opacity = portalOpacity.toFixed(3);
+    }
+
+    if (womanScaler) {
+      const walkProgress = clamp(p / 0.55, 0, 1);
+      const walkEase = 1 - Math.pow(1 - walkProgress, 2);
+      const womanOpacity = clamp(1 - Math.pow(walkProgress, 1.25), 0, 1);
+      womanScaler.style.transform = `translate3d(0, ${-walkEase * 22}px, 0) scale(${1 - walkEase * 0.12})`;
+      womanScaler.style.opacity = womanOpacity.toFixed(3);
+    }
+
+    if (heroForeground) {
+      const textProgress = clamp(p / 0.28, 0, 1);
+      const textOpacity = clamp(1 - textProgress, 0, 1);
+      heroForeground.style.transform = `translate3d(-50%, ${textProgress * 22}px, 0)`;
+      heroForeground.style.opacity = textOpacity.toFixed(3);
+      heroForeground.style.pointerEvents = textOpacity > 0.1 ? 'auto' : 'none';
+    }
+
+    if (skipPortalBtn) {
+      const skipOpacity = clamp(1 - clamp(p / 0.18, 0, 1), 0, 1);
+      skipPortalBtn.style.opacity = skipOpacity.toFixed(3);
+      skipPortalBtn.style.pointerEvents = skipOpacity > 0.1 ? 'auto' : 'none';
+    }
+
+    if (portalLightCurtain) {
+      let lightOpacity = 0;
+      if (p > 0.45 && p <= 0.9) {
+        lightOpacity = Math.pow((p - 0.45) / 0.45, 1.35) * 0.78;
+      } else if (p > 0.9) {
+        lightOpacity = 0.78;
+      }
+      portalLightCurtain.style.opacity = lightOpacity.toFixed(3);
+    }
+
+    if (aboutSection) {
+      const rect = aboutSection.getBoundingClientRect();
+      updateHeaderTheme(rect);
+      const vh = window.innerHeight || 900;
+      const aboutProgress = clamp((vh * 0.5 - (rect.top + rect.height * 0.5)) / vh, -1, 1);
+
+      if (aboutBgLayer) {
+        aboutBgLayer.style.transform = `translate3d(0, ${aboutProgress * 18}px, 0) scale(1.04)`;
+      }
+      if (aboutLayerKeyboard) {
+        aboutLayerKeyboard.style.transform = `translate3d(0, ${aboutProgress * -16}px, 0)`;
+      }
+      if (aboutLayerWoman) {
+        const coordSpace = aboutLayerWoman.parentElement;
+        const walkProgress = clamp((vh - rect.top) / vh, 0, 1);
+        const walkX = (coordSpace ? coordSpace.clientWidth : window.innerWidth) * 0.1;
+        const walkY = (coordSpace ? coordSpace.clientHeight : vh) * 0.07;
+        aboutLayerWoman.style.transform = `translate3d(${(walkProgress - 1) * walkX}px, ${(walkProgress - 1) * walkY}px, 0)`;
+      }
+    }
+  }
+
+  function scheduleMobileHeroFrame() {
+    if (mobileHeroFrame !== null) return;
+    mobileHeroFrame = requestAnimationFrame(() => {
+      mobileHeroFrame = null;
+      updateScrollTarget(false);
+      if (!prefersReducedMotion && mobileMotionQuery.matches) {
+        renderMobileHeroFrame();
+      } else {
+        updateHeaderTheme();
+      }
+    });
   }
 
   function renderParallaxFrame() {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || mobileMotionQuery.matches) {
+      desktopParallaxRunning = false;
+      return;
+    }
 
     scrollState.currentP = lerp(scrollState.currentP, scrollState.targetP, 0.16);
     if (Math.abs(scrollState.targetP - scrollState.currentP) < 0.0004) {
@@ -370,9 +457,29 @@
     requestAnimationFrame(renderParallaxFrame);
   }
 
+  function startDesktopParallax() {
+    if (prefersReducedMotion || mobileMotionQuery.matches || desktopParallaxRunning) return;
+    desktopParallaxRunning = true;
+    requestAnimationFrame(renderParallaxFrame);
+  }
+
   function initHeroParallax() {
-    window.addEventListener('scroll', updateScrollTarget, { passive: true });
-    window.addEventListener('resize', updateScrollTarget, { passive: true });
+    function handleScroll() {
+      if (mobileMotionQuery.matches) scheduleMobileHeroFrame();
+      else updateScrollTarget();
+    }
+
+    function handleResize() {
+      if (mobileMotionQuery.matches) {
+        scheduleMobileHeroFrame();
+      } else {
+        updateScrollTarget();
+        startDesktopParallax();
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleResize, { passive: true });
 
     window.addEventListener(
       'mousemove',
@@ -387,9 +494,8 @@
     );
 
     updateScrollTarget();
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(renderParallaxFrame);
-    }
+    if (mobileMotionQuery.matches) scheduleMobileHeroFrame();
+    else startDesktopParallax();
   }
 
   // --- 6. SUBTLE COSMIC STARDUST CANVAS ---
@@ -399,7 +505,8 @@
     if (!ctx) return;
 
     const particles = [];
-    const count = 58;
+    const count = mobileMotionQuery.matches ? 18 : 58;
+    let lastFrameTime = 0;
 
     function resize() {
       cosmicCanvas.width = window.innerWidth;
@@ -419,7 +526,13 @@
       });
     }
 
-    function draw() {
+    function draw(timestamp) {
+      if (mobileMotionQuery.matches && timestamp - lastFrameTime < 1000 / 30) {
+        requestAnimationFrame(draw);
+        return;
+      }
+      lastFrameTime = timestamp;
+
       ctx.clearRect(0, 0, cosmicCanvas.width, cosmicCanvas.height);
       const cx = cosmicCanvas.width * 0.5;
       const cy = cosmicCanvas.height * 0.45;
